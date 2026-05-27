@@ -6,9 +6,11 @@ import calendar
 import holidays
 from database import conectar, criar_tabela
 
-st_autorefresh(interval=1000, key="relogio")
+# st_autorefresh(interval=60000, key="relogio")
 
-criar_tabela()
+if "db_iniciado" not in st.session_state:
+    criar_tabela()
+    st.session_state.db_iniciado = True
 
 conn = conectar()
 cursor = conn.cursor()
